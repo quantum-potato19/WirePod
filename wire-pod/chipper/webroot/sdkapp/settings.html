@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title data-i18n="title.sdk_app">Vector Web App</title>
+  <!-- Meta Apple tags for a PWA like experience. -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#1e1e1e">
+  <link rel="stylesheet" type="text/css" href="../css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" type="text/css" href="/fontawesome/css/fa-solid.min.css" />
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="Thu, 01 Jan 1970 00:00:00 GMT">
+</head>
+
+<body>
+
+  <div id="outer">
+    <div id="content" class="">
+      <h1 class="center" data-i18n="sdk.heading">Vector Configuration</h1>
+      <div id="botStats"></div>
+      <hr>
+      <div class="main-nav-parent">
+        <div class="main-nav-child"><a href="/sdkapp"><i class="fa-solid fa-reply"></i><br /><span data-i18n="common.back">Back</span></a></div>
+        <div class="main-nav-child"><a href="#" onclick="goToControlPage()"><i
+              class="fa-solid fa-gamepad"></i><br /><span data-i18n="sdk.nav_control">Control</span><br /></a></div>
+        <div class="main-nav-child"><a href="#" onclick="showSection('section-volume'); return false;"><i
+              class="fa-solid fa-volume-high" id="icon-volume" name="icon"></i><br /><span data-i18n="sdk.nav_volume">Volume</span></a></div>
+        <div class="main-nav-child"><a href="#" onclick="showSection('section-eyes'); return false;"><i
+              class="fa-solid fa-eye" id="icon-eyes" name="icon"></i><br /><span data-i18n="sdk.nav_eyes">Eye Color</span></a></div>
+        <div class="main-nav-child"><a href="#" onclick="showSection('section-face'); return false;"><i
+              class="fa-solid fa-user" id="icon-face" name="icon"></i><br /><span data-i18n="sdk.nav_faces">Faces</span></a></div>
+        <div class="main-nav-child"><a href="#" onclick="showSection('section-actions'); return false;"><i
+              class="fa-solid fa-person-running" id="icon-actions" name="icon"></i><br /><span data-i18n="sdk.nav_actions">Actions</span></a></div>
+        <div class="main-nav-child"><a href="#" onclick="showSection('section-stim'); return false;"><i
+              class="fa-solid fa-face-laugh-beam" id="icon-stim" name="icon"></i><br /><span data-i18n="sdk.nav_stim">Stim</span></a></div>
+        <div class="main-nav-child"><a href="#" onclick="showSection('section-stats'); return false;"><i
+              class="fa-solid fa-chart-simple" id="icon-stats" name="icon"></i><br /><span data-i18n="sdk.nav_stats">Statistics</span></a></div>
+        <div class="main-nav-child"><a href="#" onclick="showSection('section-photos'); getPhotos(); return false;"><i
+              class="fa-solid fa-images" id="icon-photos" name="icon"></i><br /><span data-i18n="sdk.nav_photos">Photos</span></a></div>
+        <div class="main-nav-child"><a href="#" onclick="showSection('section-locale'); return false;"><i
+              class="fa-solid fa-earth-americas" id="icon-locale" name="icon"></i><br /><span data-i18n="sdk.nav_locale">Locale</span></a></div>
+        <div class="main-nav-child"><a href="#" onclick="showSection('section-time'); return false;"><i
+              class="fa-solid fa-clock" id="icon-time" name="icon"></i><br /><span data-i18n="sdk.nav_time">Time</span></a></div>
+        <div class="main-nav-child"><a href="#" onclick="showSection('section-temp'); return false;"><i
+              class="fa-solid fa-temperature-half" id="icon-temp" name="icon"></i><br /><span data-i18n="sdk.nav_units">Units</span></a></div>
+        <div class="main-nav-child"><a href="#" onclick="showSection('section-button'); return false;"><i
+              class="fa-solid fa-circle-dot" id="icon-button" name="icon"></i><br /><span data-i18n="sdk.nav_button">Button</span></a></div>
+        <div class="main-nav-child"><a href="#" onclick="showSection('section-alexa'); return false;"><i
+              class="fa-solid fa-house-signal" id="icon-alexa" name="icon"></i><br /><span data-i18n="sdk.nav_alexa">Alexa</span></a></div>
+        <div class="main-nav-child"><a href="#" onclick="showSection('section-location'); return false;"><i
+              class="fa-solid fa-location-crosshairs" id="icon-location" name="icon"></i><br /><span data-i18n="sdk.nav_location">Location</span></a></div>
+        <div class="main-nav-child"><a href="#" onclick="showSection('section-timezone'); return false;"><i
+              class="fa-solid fa-hourglass" id="icon-timezone" name="icon"></i><br /><span data-i18n="sdk.nav_timezone">Time Zone</span></a></div>
+      </div>
+      <hr>
+
+      <div id="section-volume" class="toggleable-section" style="display:none;">
+        <h2 class="center" data-i18n="sdk.vol_heading">Volume</h2>
+        <hr class="small-hr">
+        <div id="currentVolume" class="center"></div>
+        <div style="text-align: left;" class="center">
+          <label>
+            <input type="radio" name="vol" id="Mute" value="Mute" onclick="sendForm('/api-sdk/volume?volume=0')"><span data-i18n="sdk.vol_mute">Mute</span>
+          </label>
+          <label>
+            <input type="radio" name="vol" id="Low" value="Low" onclick="sendForm('/api-sdk/volume?volume=1')"><span data-i18n="sdk.vol_low">Low</span>
+          </label>
+          <label>
+            <input type="radio" name="vol" id="Medium Low" value="Medium Low"
+              onclick="sendForm('/api-sdk/volume?volume=2')"><span data-i18n="sdk.vol_med_low">Medium Low</span>
+          </label>
+          <label>
+            <input type="radio" name="vol" id="Medium" value="Medium"
+              onclick="sendForm('/api-sdk/volume?volume=3')"><span data-i18n="sdk.vol_med">Medium</span>
+          </label>
+          <label>
+            <input type="radio" name="vol" id="Medium High" value="Medium High"
+              onclick="sendForm('/api-sdk/volume?volume=4')"><span data-i18n="sdk.vol_med_high">Medium High</span>
+          </label>
+          <label>
+            <input type="radio" name="vol" id="High" value="High" onclick="sendForm('/api-sdk/volume?volume=5')"><span data-i18n="sdk.vol_high">High</span>
+          </label>
+        </div>
+        <br>
+        <hr>
+      </div>
+
+      <div id="section-eyes" class="toggleable-section" style="display:none;">
+        <h2 style="margin-bottom: 0px;" data-i18n="sdk.eyes_heading">Eye Color</h2>
+        <hr class="small-hr">
+        <h4 style="margin-bottom: 0px; margin-top:0px;" data-i18n="sdk.eyes_preset">Preset Eye Colors:</h4>
+        <div style="text-align: left;" class="center">
+          <label>
+            <input type="radio" name="eye" id="Teal" value="Teal"
+              onclick="sendForm('/api-sdk/eye_color?color=0')"><span data-i18n="sdk.eyes_teal">Teal</span><br>
+          </label>
+          <label>
+            <input type="radio" name="eye" id="Orange" value="Orange"
+              onclick="sendForm('/api-sdk/eye_color?color=1')"><span data-i18n="sdk.eyes_orange">Orange</span><br>
+          </label>
+          <label>
+            <input type="radio" name="eye" id="Yellow" value="Yellow"
+              onclick="sendForm('/api-sdk/eye_color?color=2')"><span data-i18n="sdk.eyes_yellow">Yellow</span><br>
+          </label>
+          <label>
+            <input type="radio" name="eye" id="Lime Green" value="Lime Green"
+              onclick="sendForm('/api-sdk/eye_color?color=3')"><span data-i18n="sdk.eyes_lime">Lime Green</span><br>
+          </label>
+          <label>
+            <input type="radio" name="eye" id="Azure Blue" value="Azure Blue"
+              onclick="sendForm('/api-sdk/eye_color?color=4')"><span data-i18n="sdk.eyes_blue">Azure Blue</span><br>
+          </label>
+          <label>
+            <input type="radio" name="eye" id="Purple" value="Purple"
+              onclick="sendForm('/api-sdk/eye_color?color=5')"><span data-i18n="sdk.eyes_purple">Purple</span><br>
+          </label>
+          <label>
+            <input type="radio" name="eye" id="Other Green" value="Other Green"
+              onclick="sendForm('/api-sdk/eye_color?color=6')"><span data-i18n="sdk.eyes_green">Other Green</span><br>
+          </label>
+        </div>
+        <br />
+        <hr class="small-hr">
+        <h4 style="margin-top: 0px;" class="center" data-i18n="sdk.eyes_custom">Custom Eye Color:</h4>
+        <div class="center" id="picker"></div><br />
+        <div class="center">
+          <button class="settings" onclick="sendCustomColor()" data-i18n="common.submit">Submit</button>
+        </div>
+        <hr>
+      </div>
+
+      <div id="section-face" class="toggleable-section" style="display:none;">
+        <h2 class="center" data-i18n="sdk.face_heading">Face Manager</h2>
+        <hr class="small-hr">
+        <h3 class="center" data-i18n="sdk.face_modify">Modify existing faces:</h3>
+        <p class="center" data-i18n="sdk.face_choose">Choose the face you would like to modify.</p>
+        <div class="center">
+          <select id="faceList" name="faceList"></select>
+        </div>
+        <div class="center">
+          <button class="center" onclick="refreshFaceList()" data-i18n="common.refresh_list">Refresh list</button>
+        </div>
+        <div class="center">
+          <div id="faceButtons">
+            <button onclick="deleteFace()" data-i18n="common.delete">Delete</button>
+            <button onclick="renameFace()" data-i18n="common.rename">Rename</button>
+          </div>
+        </div>
+        <hr class="small-hr">
+        <h3 class="center" data-i18n="sdk.face_add_heading">Add a new face:</h3>
+        <p class="center" data-i18n="sdk.face_add_desc">Enter a name you'd like to add:</p>
+        <div class="center">
+          <input class="tinput" id="faceInput" name="faceInput" type="text" placeholder="Put name here" data-i18n-placeholder="sdk.face_placeholder">
+        </div>
+        <div class="center">
+          <button onclick="addFace()" data-i18n="sdk.face_add_btn">Add Face</button>
+        </div>
+        <hr>
+      </div>
+
+      <div id="section-actions" class="toggleable-section" style="display:none;">
+        <h2 class="center" data-i18n="sdk.actions_heading">Quick Actions</h2>
+        <hr class="small-hr">
+        <div class="center">
+          <button onclick="sendForm('/api-sdk/cloud_intent?intent=explore_start')" data-i18n="sdk.act_explore">Explore
+            Start</button>
+          <button onclick="sendForm('/api-sdk/cloud_intent?intent=intent_imperative_dance')" data-i18n="sdk.act_dance">Listen for
+            Beat</button>
+          <button onclick="sendForm('/api-sdk/cloud_intent?intent=intent_system_sleep')" data-i18n="sdk.act_sleep">Go to
+            Sleep</button>
+          <button onclick="sendForm('/api-sdk/cloud_intent?intent=intent_imperative_fetchcube')" data-i18n="sdk.act_fetch">Fetch
+            Cube</button>
+          <button onclick="sendForm('/api-sdk/cloud_intent?intent=intent_system_charger')" data-i18n="sdk.act_home">Go
+            Home</button>
+        </div>
+        <hr class="small-hr">
+        <h3 class="center" data-i18n="sdk.act_hv_heading">Trigger Hey Vector</h3>
+        <p class="center" data-i18n="sdk.act_hv_desc">Trigger the "Hey Vector" wakeword remotely</p>
+        <p class="center" data-i18n="sdk.act_hv_note">(Only Dev firmware and 2.0.1.6085ep or later)</p>
+        <div id="heyVectorStatus" class="center"></div>
+        <div class="center">
+          <button onclick="triggerHeyVector()" data-i18n="sdk.act_hv_btn">Trigger "Hey Vector"</button>
+        </div>
+        <hr>
+      </div>
+
+      <div id="section-stim" class="toggleable-section" style="display:none;">
+        <h2 class="center" data-i18n="sdk.stim_heading">Stimulation</h2>
+        <hr class="small-hr">
+        <div class="center">
+          <canvas id="stimChart"></canvas>
+        </div>
+        <hr>
+      </div>
+
+      <div id="section-stats" class="toggleable-section" style="display:none;">
+        <h2 class="center" data-i18n="sdk.stats_heading">Statistics</h2>
+        <hr class="small-hr">
+        <button onclick="updateStats()" data-i18n="common.refresh">Refresh</button><br>
+        <div id="statsSection"></div>
+        <hr>
+      </div>
+
+      <div id="section-photos" class="toggleable-section" style="display:none;">
+        <h2 class="center" data-i18n="sdk.photos_heading">Photos</h2>
+        <hr class="small-hr">
+        <div class="center">
+          <button onclick="getPhotos()" data-i18n="sdk.photos_refresh">Refresh List</button>
+        </div>
+        <div class="center">
+          <div id="photoSection"></div>
+        </div>
+        <hr>
+      </div>
+
+      <div id="section-locale" class="toggleable-section" style="display:none;">
+        <h2 class="center" data-i18n="sdk.locale_heading">Locale</h2>
+        <hr class="small-hr">
+        <div id="currentLocale" class="center"></div>
+        <div style="text-align: left;" class="center">
+          <label>
+            <input type="radio" name="locale" id="en-US" value="English (US)"
+              onclick="sendForm('/api-sdk/locale?locale=en-US')"><span data-i18n="sdk.locale_en_us">English (US)</span><br>
+          </label>
+          <label>
+            <input type="radio" name="locale" id="en-GB" value="English (GB)"
+              onclick="sendForm('/api-sdk/locale?locale=en-GB')"><span data-i18n="sdk.locale_en_gb">English (GB)</span><br>
+          </label>
+          <label>
+            <input type="radio" name="locale" id="en-AU" value="English (AU)"
+              onclick="sendForm('/api-sdk/locale?locale=en-AU')"><span data-i18n="sdk.locale_en_au">English (AU)</span><br>
+          </label>
+          <label>
+            <input type="radio" name="locale" id="de-DE" value="German"
+              onclick="sendForm('/api-sdk/locale?locale=de-DE')"><span data-i18n="sdk.locale_de_de">German</span><br>
+          </label>
+          <label>
+            <input type="radio" name="locale" id="fr-FR" value="French"
+              onclick="sendForm('/api-sdk/locale?locale=fr-FR')"><span data-i18n="sdk.locale_fr_fr">French</span><br>
+          </label>
+          <label>
+            <input type="radio" name="locale" id="ja-FP" value="Japanese"
+              onclick="sendForm('/api-sdk/locale?locale=ja-JP')"><span data-i18n="sdk.locale_ja_jp">Japanese</span><br>
+          </label>
+        </div>
+        <br>
+        <hr>
+      </div>
+
+      <div id="section-time" class="toggleable-section" style="display:none;">
+        <h2 class="center" data-i18n="sdk.time_heading">Time Format</h2>
+        <hr class="small-hr">
+        <div id="currentTimeSet" class="center"></div>
+        <div style="text-align: left;" class="center">
+          <label>
+            <input type="radio" name="time" id="12 Hour" value="12 Hour"
+              onclick="sendForm('/api-sdk/time_format_12')"><span data-i18n="sdk.time_12">12 Hour</span><br>
+          </label>
+          <label>
+            <input type="radio" name="time" id="24 Hour" value="24 Hour"
+              onclick="sendForm('/api-sdk/time_format_24')"><span data-i18n="sdk.time_24">24 Hour</span><br>
+          </label>
+        </div>
+        <br>
+        <hr>
+      </div>
+
+      <div id="section-temp" class="toggleable-section" style="display:none;">
+        <h2 class="center" data-i18n="sdk.temp_heading">Temp Format</h2>
+        <hr class="small-hr">
+        <div id="currentTempFormat" class="center"></div>
+        <div style="text-align: left;" class="center">
+          <label>
+            <input type="radio" name="temp" id="Celsius" value="Celsius"
+              onclick="sendForm('/api-sdk/temp_c')"><span data-i18n="sdk.temp_c">Celsius</span><br>
+          </label>
+          <label>
+            <input type="radio" name="temp" id="Fahrenheit" value="Fahrenheit"
+              onclick="sendForm('/api-sdk/temp_f')"><span data-i18n="sdk.temp_f">Fahrenheit</span><br>
+          </label>
+        </div>
+        <br>
+        <hr>
+      </div>
+
+      <div id="section-button" class="toggleable-section" style="display:none;">
+        <h2 class="center" data-i18n="sdk.button_heading">Button Action</h2>
+        <hr class="small-hr">
+        <div id="currentButton" class="center"></div>
+        <div style="text-align: left;" class="center">
+          <label>
+            <input type="radio" name="but" id="Hey Vector" value="Hey Vector"
+              onclick="sendForm('/api-sdk/button_hey_vector')"><span data-i18n="sdk.button_hv">Hey Vector</span><br>
+          </label>
+          <label>
+            <input type="radio" name="but" id="Alexa" value="Alexa"
+              onclick="sendForm('/api-sdk/button_alexa')"><span data-i18n="sdk.button_alexa">Alexa</span><br>
+          </label>
+        </div>
+        <br>
+        <hr>
+      </div>
+
+      <div id="section-alexa" class="toggleable-section" style="display:none;">
+        <h2 class="center" data-i18n="sdk.alexa_heading">Alexa</h2>
+        <hr class="small-hr">
+        <div id="alexaStatus" class="center"></div>
+        <a class="center" target="_blank" rel="noopener noreferrer"
+          href="https://amazon.com/code">https://amazon.com/code</a>
+        <hr class="small-hr">
+        <div class="center">
+          <button onclick="sendForm('/api-sdk/alexa_sign_in')" data-i18n="sdk.alexa_signin">Signin Alexa</button>
+          <button onclick="sendForm('/api-sdk/alexa_sign_out')" data-i18n="sdk.alexa_signout">Signout Alexa</button>
+        </div>
+        <hr>
+      </div>
+
+      <div id="section-location" class="toggleable-section" style="display:none;">
+        <h2 class="center" data-i18n="sdk.location_heading">Set Location</h2>
+        <hr class="small-hr">
+        <div id="currentLocation"></div>
+        <small class="desc" data-i18n="sdk.location_example">Example: San Francisco, California</small>
+        <div class="center">
+          <input class="tinput" id="locationInput" name="locationInput" type="text" placeholder="Put location here" data-i18n-placeholder="sdk.location_placeholder">
+        </div>
+        <hr class="small-hr">
+        <button onclick="sendLocation()" data-i18n="sdk.location_submit">Submit Location</button>
+        <hr>
+      </div>
+
+      <div id="section-timezone" class="toggleable-section" style="display:none;">
+        <h2 style="margin-bottom:0px;" data-i18n="sdk.tz_heading">Set Time Zone</h2>
+        <hr class="small-hr">
+        <div id="currentTimeZone" class="center"></div>
+        <div class="center">
+          <!--<input class="tinput" id="tzInput" name="tzInput" type="text" placeholder="Put time zone here">-->
+          <select id="tzInput" value="" class="vec-field">
+            <option value="Pacific/Honolulu">Pacific/Honolulu</option>
+            <option value="America/Juneau">America/Juneau</option>
+            <option value="America/Los_Angeles">America/Los_Angeles</option>
+            <option value="America/Phoenix">America/Phoenix</option>
+            <option value="America/Denver">America/Denver</option>
+            <option value="America/Lima">America/Lima</option>
+            <option value="America/Chicago">America/Chicago</option>
+            <option value="America/Bogota">America/Bogota</option>
+            <option value="America/New_York">America/New_York</option>
+            <option value="America/Argentina/Buenos_Aires">America/Argentina/Buenos_Aires</option>
+            <option value="America/Santiago">America/Santiago</option>
+            <option value="America/Sao_Paulo">America/Sao_Paulo</option>
+            <option value="America/Halifax">America/Halifax</option>
+            <option value="America/St_Johns">America/St_Johns</option>
+            <option value="GMT">GMT</option>
+            <option value="Europe/Lisbon">Europe/Lisbon</option>
+            <option value="Europe/London">Europe/London</option>
+            <option value="Europe/Paris">Europe/Paris</option>
+            <option value="Europe/Athens">Europe/Athens</option>
+            <option value="Europe/Istanbul">Europe/Istanbul</option>
+            <option value="Europe/Moscow">Europe/Moscow</option>
+            <option value="Africa/Lagos">Africa/Lagos</option>
+            <option value="Africa/Harare">Africa/Harare</option>
+            <option value="Africa/Addis_Ababa">Africa/Addis_Ababa</option>
+            <option value="Asia/Dubai">Asia/Dubai</option>
+            <option value="Asia/Tehran">Asia/Tehran</option>
+            <option value="Asia/Karachi">Asia/Karachi</option>
+            <option value="Asia/Kolkata">Asia/Kolkata</option>
+            <option value="Asia/Dhaka">Asia/Dhaka</option>
+            <option value="Asia/Bangkok">Asia/Bangkok</option>
+            <option value="Asia/Jakarta">Asia/Jakarta</option>
+            <option value="Asia/Hong_Kong">Asia/Hong_Kong</option>
+            <option value="Asia/Singapore">Asia/Singapore</option>
+            <option value="Asia/Manila">Asia/Manila</option>
+            <option value="Asia/Seoul">Asia/Seoul</option>
+            <option value="Asia/Tokyo">Asia/Tokyo</option>
+            <option value="Australia/Perth">Australia/Perth</option>
+            <option value="Australia/Darwin">Australia/Darwin</option>
+            <option value="Australia/Adelaide">Australia/Adelaide</option>
+            <option value="Australia/Brisbane">Australia/Brisbane</option>
+            <option value="Australia/Sydney">Australia/Sydney</option>
+            <option value="Australia/Auckland">Australia/Auckland</option>
+          </select>
+        </div>
+        <br />
+        <hr class="small-hr">
+        <button onclick="sendTimeZone()" data-i18n="sdk.tz_submit">Submit Time Zone</button>
+        <hr>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../js/locales/en.js"></script>
+  <script src="../js/locales/zh-CN.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="./js/settings.js"></script>
+  <script src="./js/httprequest.js"></script>
+  <script src="./js/iro.min.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="../js/botstatus.js"></script>
+  <script src="./js/main.js"></script>
+  <script src="./js/faces.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="./js/heyvector.js"></script>
+  <iframe name="hiddenFrame" width="0" height="0" border="0" style="display: none;"></iframe>
+
+</body>
+
+</html>

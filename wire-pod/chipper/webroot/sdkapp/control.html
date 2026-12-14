@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title data-i18n="title.sdk_app">Vector Web App</title>
+  <!-- Meta Apple tags for a PWA like experience. -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#1e1e1e">
+  <link rel="stylesheet" type="text/css" href="../css/style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" type="text/css" href="/fontawesome/css/fa-solid.min.css" />
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="Thu, 01 Jan 1970 00:00:00 GMT">
+</head>
+
+<body onload="updateControlButtons()">
+  <div id="outer">
+    <div id="content">
+      <h1 class="center" data-i18n="ctrl.heading">Vector control (beta)</h1>
+      <hr />
+      <div class="main-nav-parent">
+        <div class="main-nav-child">
+          <a href="#" onclick="goBackToSettings()"><i class="fa-solid fa-reply"></i><br /><span data-i18n="common.back">Back</span></a>
+        </div>
+      </div>
+      <hr />
+
+      <div id="sdkActions">
+        <h2 class="center" data-i18n="ctrl.cam_heading">Camera Feed</h2>
+        <hr class="small-hr">
+        <div class="center" id="camStream"></div>
+        <div style="text-align: left;" class="center">
+          <label>
+            <input type="radio" name="cam" id="cam" onclick="showCamStream()"><span data-i18n="ctrl.cam_begin">Begin Camera Stream</span><br>
+          </label>
+          <label>
+            <input type="radio" name="cam" id="cam" onclick="stopCamStream()" checked><span data-i18n="ctrl.cam_stop">Stop Camera Stream</span><br>
+          </label>
+        </div>
+        <hr />
+
+        <h2 class="center" data-i18n="ctrl.behavior_heading">Behavior Control</h2>
+        <hr class="small-hr">
+        <small class="center" data-i18n="ctrl.behavior_note">You must assume behavior control before performing any action</small>
+        <div style="text-align: left;" class="center">
+          <label>
+            <input type="radio" name="control" id="assume_control"
+              onclick="sendForm('/api-sdk/assume_behavior_control?priority=high'); updateControlButtons();"><span data-i18n="ctrl.behavior_assume">Assume</span><br>
+          </label>
+          <label>
+            <input type="radio" name="control" id="release_control"
+              onclick="sendForm('/api-sdk/release_behavior_control'); updateControlButtons();" checked><span data-i18n="ctrl.behavior_release">Release</span><br>
+          </label>
+        </div>
+        <hr />
+
+        <h2 class="center" data-i18n="ctrl.motors_heading">Move Motors</h2>
+        <hr class="small-hr">
+        <small class="center" data-i18n-html="ctrl.motors_note_html">Toggle Keyboard Controls (unstable) <br> WASD for wheels, R-lift up, F-lift down, T-head
+          up, G-head down</small>
+        <div style="text-align: left;" class="center">
+          <label>
+            <input type="radio" name="keycontrol" id="key_control_on" onclick="toggleKeyboard()" disabled><span data-i18n="common.on">On</span><br>
+          </label>
+          <label>
+            <input type="radio" name="keycontrol" id="key_control_off" onclick="toggleKeyboard()" checked
+              disabled><span data-i18n="common.off">Off</span><br>
+          </label>
+        </div>
+        <hr />
+
+        <h2 class="center" data-i18n="ctrl.mirror_heading">Mirror Mode</h2>
+        <hr class="small-hr">
+        <div style="text-align: left;" class="center">
+          <label>
+            <input type="radio" name="mirror" id="mirror_on" onclick="sendForm('/api-sdk/mirror_mode?enable=true')"
+              disabled><span data-i18n="common.on">On</span><br>
+          </label>
+          <label>
+            <input type="radio" name="mirror" id="mirror_off" onclick="sendForm('/api-sdk/mirror_mode?enable=false')"
+              checked disabled><span data-i18n="common.off">Off</span><br>
+          </label>
+        </div>
+        <hr />
+
+        <h2 class="center" data-i18n="ctrl.say_heading">Say Text</h2>
+        <div class="center">
+          <input class="tinput" name="textSay" id="textSay" type="text" placeholder="Put text here" data-i18n-placeholder="ctrl.say_placeholder" disabled />
+        </div>
+        <button onclick="sayText()" type="submit" data-i18n="common.submit">Submit</button>
+      <hr />
+      <h2 class="center" data-i18n="ctrl.audio_heading">Play Audio</h2>
+        <div class="center">
+          <input type="file" id="fileInput" accept=".wav">
+        </div>
+        <button id="uploadButton" style="display: none;" type="submit" data-i18n="ctrl.audio_send">Send Audio</button>
+        <div div class="center">
+          <audio id="audioOutput" controls></audio>
+        </div>
+      </div>
+      <hr />
+    </div>
+    </div>
+  </div>
+  <hr>
+  </div>
+  </div>
+
+  <script src="../js/locales/en.js"></script>
+  <script src="../js/locales/zh-CN.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="./js/httprequest.js"></script>
+  <script src="./js/iro.min.js"></script>
+  <script src="./js/control.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/play_audio.js"></script>
+
+  <iframe name="hiddenFrame" width="0" height="0" border="0" style="display: none"></iframe>
+</body>
+
+</html>

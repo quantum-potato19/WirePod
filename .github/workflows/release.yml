@@ -8,6 +8,7 @@ on:
   push:
     branches:
       - 'main'
+      - 'zh-cn'
     tags:
       - "v*"
 
@@ -91,9 +92,11 @@ jobs:
       - name: Copy final .debs to working directory
         run: |
           cp debian/final/wirepod*.deb .
-          cp wirepod_amd64-*.deb wirepod_amd64-main.deb
-          cp wirepod_armhf-*.deb wirepod_armhf-main.deb
-          cp wirepod_arm64-*.deb wirepod_arm64-main.deb
+          if [ "${{ github.ref_name }}" = "main" ] || [ "${{ github.ref_name }}" = "zh-cn" ]; then
+            cp wirepod_amd64-*.deb wirepod_amd64-${{ github.ref_name }}.deb
+            cp wirepod_armhf-*.deb wirepod_armhf-${{ github.ref_name }}.deb
+            cp wirepod_arm64-*.deb wirepod_arm64-${{ github.ref_name }}.deb
+          fi
       - name: Upload Debian artifacts
         uses: actions/upload-artifact@v4
         with:

@@ -22,7 +22,7 @@ if [[ ! $1 ]]; then
 fi
 ORIGVERSION=$1
 VERSION=${1#v}
-if [[ $1 == "main" ]]; then
+if [[ $1 == "main" || $1 == "zh-cn" ]]; then
     ORIGVERSION=v1.0.0
     VERSION=1.0.0
 fi

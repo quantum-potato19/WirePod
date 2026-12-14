@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title data-i18n="title.index">Wire-Pod</title>
+  <!-- Meta Apple tags for a PWA like experience. -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#1e1e1e">
+  <link rel="stylesheet" type="text/css" href="css/style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="stylesheet" type="text/css" href="/fontawesome/css/fa-solid.min.css" />
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="Thu, 01 Jan 1970 00:00:00 GMT">
+</head>
+
+<body>
+  <div id="outer">
+    <div id="content" class="">
+      <h1 data-i18n="index.heading">Wire-Pod</h1>
+      <!-- active bots -->
+      <div id="botStats"></div>
+      <hr />
+
+      <div class="main-nav-parent">
+        <!--WP settings-->
+        <div class="main-nav-child">
+          <a href="setup.html"><i class="fa-solid fa-gear"></i><br /><span data-i18n="nav.server_settings">Server Settings</span></a>
+        </div>
+        <!--Bot Settings-->
+        <div class="main-nav-child">
+          <a href="/sdkapp"><i class="fa solid fa-toolbox"></i><br /><span data-i18n="nav.bot_settings">Bot Settings</span></a>
+        </div>
+        <!--Bot Setup-->
+        <div class="main-nav-child">
+          <a href="#" onclick="showBotAuth(); return false;"><i class="fa solid fa-robot" id="icon-BotAuth"
+              name="icon"></i><br /><span data-i18n="nav.bot_setup">Bot Setup</span></a>
+        </div>
+        <!--Custom Intents-->
+        <div class="main-nav-child">
+          <a href="#" onclick="showIntents(); return false;"><i class="fa-solid fa-microphone-lines" id="icon-Intents"
+              name="icon"></i><br /><span data-i18n="nav.custom_intents">Custom Intents</span></a>
+        </div>
+        <!--Logs-->
+        <div class="main-nav-child">
+          <a href="#" onclick="showLog(); return false;"><i class="fa-solid fa-file-lines" id="icon-Logs"
+              name="icon"></i><br /><span data-i18n="nav.log">Log</span></a>
+        </div>
+        <!--Version-->
+        <div class="main-nav-child">
+          <a href="#" onclick="showVersion(); return false;"><i class="fa-solid fa-code-compare" id="icon-Version"
+              name="icon"></i><br /><span data-i18n="nav.version_info">Version Info</span></a>
+        </div>
+        <!--UI Customizer-->
+        <div class="main-nav-child">
+          <a href="#" onclick="showUICustomizer(); return false;"><i class="fa-solid fa-pen-nib" id="icon-Customizer"
+              name="icon"></i><br /><span data-i18n="nav.ui_settings">UI Settings</span></a>
+        </div>
+      </div>
+      <hr />
+
+      <div id="section-intents" style="display: none">
+        <h2 id="foldable-add" onclick="toggleSection('content-add', 'content-edit')">
+          <span>+</span>
+          <span data-i18n="intents.add_heading">Add a custom intent</span>
+        </h2>
+        <div class="content" id="content-add">
+          <p>
+            <span data-i18n="intents.wiki_prefix">For more details, see </span>
+            <a href="https://github.com/kercre123/wire-pod/wiki/Custom-Intents" target="_blank" data-i18n="intents.wiki_link">the Custom Intents page of the wiki</a>
+          </p>
+          <div id="addIntentStatus"></div>
+          <form id="intentAddForm">
+            <label for="nameAdd" data-i18n="intents.name_label">Custom intent name:</label>
+            <input type="text" name="nameAdd" id="nameAdd" /><br />
+            <label for="descriptionAdd" data-i18n="intents.desc_label">Custom intent description:</label>
+            <input type="text" name="descriptionAdd" id="descriptionAdd" /><br />
+            <label for="utterancesAdd" data-i18n="intents.utterances_label">Utterances that will trigger the intent (separated by ,):</label>
+            <input type="text" name="utterancesAdd" id="utterancesAdd" /><br />
+            <div id="intentAddSelect"></div>
+            <label for="paramnameAdd" data-i18n="intents.paramname_label">Intent parameter name (not required):</label>
+            <input type="text" name="paramnameAdd" id="paramnameAdd" /><br />
+            <label for="paramvalueAdd" data-i18n="intents.paramvalue_label">Intent parameter value (not required):</label>
+            <input type="text" name="paramvalueAdd" id="paramvalueAdd" /><br />
+            <label for="execAdd" data-i18n="intents.exec_label">Path to script/program to execute after sending intent (not required):</label>
+            <input type="text" name="execAdd" id="execAdd" /><br />
+            <label for="execAddArgs" data-i18n="intents.execargs_label">Arguments for script/program (seperated by ,) (not required):</label>
+            <input type="text" name="execAddArgs" id="execAddArgs" size="50" /><br />
+            <label for="luaAdd" data-i18n="intents.lua_label">Lua code to run (not required):</label>
+            <textarea id="luaAdd"></textarea>
+          </form>
+          <div>
+            <button onclick="sendIntentAdd()" data-i18n="intents.add_btn">Add intent</button>
+          </div>
+          <hr />
+        </div>
+
+        <h2 id="foldable-edit" onclick="toggleSection('content-edit', 'content-add')">
+          <span>+</span>
+          <span data-i18n="intents.edit_heading">Edit/delete a custom intent</span>
+        </h2>
+        <div class="content" id="content-edit">
+          <div id="editSelect"></div>
+          <div id="editIntentStatus"></div>
+          <div id="deleteIntentStatus"></div>
+          <div>
+            <div>
+              <button onclick="editFormCreate()" data-i18n="intents.edit_selected_btn">Edit selected intent</button>
+              <button onclick="deleteSelectedIntent()" data-i18n="intents.delete_selected_btn">
+                Delete selected intent
+              </button>
+            </div>
+          </div>
+          <div id="editIntentForm"></div>
+          <hr />
+        </div>
+      </div>
+
+      <div id="section-botauth" style="display: none">
+        <h2 data-i18n="auth.heading">Authentication</h2>
+        <small class="desc" id="bleDesc" style="display: none;" data-i18n="auth.ble_desc">Can be used with any bot in any state, including dev.</small>
+        <hr class="small-hr">
+        <div>
+          <div id="disconnectButton"></div>
+        </div>
+        <div>
+          <div id="botAuth"></div>
+        </div>
+        <div id="oskrSection" style="display: none;">
+        <hr />
+        <div>
+          <h3 data-i18n="auth.oskr_heading">Configure an OSKR/dev-unlocked robot</h3>
+          <hr class="small-hr">
+          <small class="desc" data-i18n="auth.oskr_fw_note">Works with firmware 1.4 and above.</small>
+          <div id="oskrSetupProgress"></div>
+          <div id="oskrSetup">
+            <p data-i18n-html="auth.oskr_desc_html"><b>If you have an OSKR/dev-unlocked bot;</b> enter the bot's IP
+              address, then click "Set up bot". wire-pod will try the standard
+              dev SSH key first and ask for your bot's key if that doesn't work.
+              After that, use the above section to finish setting up your bot.</p>
+            <hr class="small-hr">
+            <input class="tinput" type="text" id="sshIp" name="sshIp" placeholder="Bot IP address" data-i18n-placeholder="auth.ssh_ip_placeholder" /><br />
+            <div id="sshKeyEntry" style="display: none;">
+              <small class="desc" data-i18n="auth.ssh_key_upload">Upload the bot's SSH key:</small><br />
+              <input type="file" id="sshKeyFile" name="sshKeyFile" /><br />
+            </div>
+            <hr class="small-hr">
+            <button onclick="doSSHSetup()" data-i18n="auth.setup_bot_btn">Set up bot</button>
+          </div>
+        </div>
+        </div>
+        <hr />
+        <div id="legacySetup" style="display: none;">
+          <button class="small-button" onclick="useLegacySetup()" data-i18n="auth.legacy_setup_btn">Legacy setup</button>
+        </div>
+      </div>
+
+      <div id="section-log" style="display: none">
+        <h2 data-i18n="log.heading">Log</h2>
+        <hr class="small-hr">
+        <div class="center">
+          <div style="text-align:left">
+            <input id="logdebug" name="logdebug" type="checkbox" />
+            <label class="checkbox-label" for="logdebug" data-i18n="log.show_all">Show all logs</label><br />
+            <input id="logscrollbottom" name="logscrollbottom" type="checkbox" />
+            <label class="checkbox-label" for="logscrollbottom" data-i18n="log.scroll_bottom">Scroll to bottom</label>
+          </div>
+        </div>
+        <textarea id="botTranscriptedTextArea" rows="7" cols="50" data-i18n="log.loading">loading log...</textarea>
+        <hr class="log-hr" />
+      </div>
+
+      <div id="section-version" style="display: none">
+        <h2 data-i18n="version.heading">Version</h2>
+        <hr class="small-hr">
+        <div id="versionDiv">
+          <button onclick="checkUpdate()" data-i18n="version.check_btn">
+            Check For Update
+          </button>
+          <hr class="small-hr">
+          <p id="cVersion"></p>
+          <small class="desc" style="display: none;" id="cCommit"></small>
+          <p id="aUpdate"></p>
+          <a id="updateGuideLink" style="display: none" target="_blank"
+            href="https://github.com/kercre123/wire-pod/wiki/Things-to-Know#updating-wire-pod" data-i18n="version.update_guide">Update Guide</a>
+        </div>
+        <hr />
+      </div>
+
+      <div id="section-uicustomizer" style="display: none">
+        <h2 data-i18n="ui.heading">UI Customizer</h2>
+        <hr class="small-hr">
+        <p data-i18n="ui.language">Interface Language</p>
+        <select onchange="setUILanguage()" id="ui-language-choose">
+          <option value="zh-CN">简体中文</option>
+          <option value="en">English</option>
+        </select>
+        <hr class="small-hr">
+        <p data-i18n="ui.accent_color">Accent Color</p>
+        <select onchange="setUIColor()" id="accent-color-choose">
+          <option value="teal" selected="selected" data-i18n="ui.color_teal">Teal (default)</option>
+          <option value="orange" data-i18n="ui.color_orange">Orange</option>
+          <option value="yellow" data-i18n="ui.color_yellow">Yellow</option>
+          <option value="lime" data-i18n="ui.color_lime">Lime</option>
+          <option value="sapphire" data-i18n="ui.color_sapphire">Sapphire</option>
+          <option value="purple" data-i18n="ui.color_purple">Purple</option>
+          <option value="green" data-i18n="ui.color_green">Green</option>
+        </select>
+        <hr class="small-hr">
+        <p data-i18n="ui.body_font">Body Font</p>
+        <select onchange="setUIFont()" id="body-font-choose">
+          <option style="font-family: 'DroidSans';" value="droidsans" selected="selected" data-i18n="ui.font_droidsans">Droid Sans (default)</option>
+          <option style="font-family: 'IBMVGA';" value="ibmvga" data-i18n="ui.font_ibmvga">IBM VGA 8x16 (retro)</option>
+        </select>
+        <hr />
+      </div>
+
+    </div>
+  </div>
+</body>
+
+<script src="./js/locales/en.js"></script>
+<script src="./js/locales/zh-CN.js"></script>
+<script src="./js/i18n.js"></script>
+<script src="./js/main.js"></script>
+<script src="./js/ble.js"></script>
+<script src="./js/ssh.js"></script>
+<script src="./js/ui.js"></script>
+<script src="./sdkapp/js/common.js"></script>
+<script src="./js/botstatus.js"></script>
+<!-- <script src="./sdkapp/js/main.js"></script> -->
+<script>
+  checkInited();
+  updateIntentSelection("editSelect");
+  updateIntentSelection("deleteSelect");
+  createIntentSelect("intentAddSelect");
+  processBotStats();
+</script>
+
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title data-i18n="title.setup">Wire-Pod Setup</title>
+  <!-- Meta Apple tags for a PWA like experience. -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#1e1e1e">
+  <link rel="stylesheet" type="text/css" href="css/style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" type="text/css" href="/fontawesome/css/fa-solid.min.css" />
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="Thu, 01 Jan 1970 00:00:00 GMT">
+</head>
+
+<body>
+  <div id="outer">
+    <div id="content" class="">
+      <h1 data-i18n="setup.heading">Wire-Pod Setup</h1>
+      <hr />
+      <div class="main-nav-parent">
+        <div class="main-nav-child">
+          <a href="index.html"><i class="fa-solid fa-reply"></i><br /><span data-i18n="common.back">Back</span></a>
+        </div>
+        <div class="main-nav-child">
+          <a href="#" onclick="showWeather(); return false;"><i class="fa solid fa-cloud-sun" id="icon-Weather"
+              name="icon"></i><br /><span data-i18n="setup.nav_weather">Weather</span></a>
+        </div>
+        <div class="main-nav-child">
+          <a href="#" onclick="showKG(); return false;"><i class="fa solid fa-diagram-project" id="icon-KG"
+              name="icon"></i><br /><span data-i18n="setup.nav_kg">Knowledge Graph</span></a>
+        </div>
+        <div class="main-nav-child">
+          <a href="#" onclick="showLanguage(); return false;"><i class="fa-solid fa-language" id="icon-Language"
+              name="icon"></i><br /><span data-i18n="setup.nav_language">Set Language</span></a>
+        </div>
+        <!--<div class="main-nav-child"><a href="#" onclick="showRestart(); return false;"><i class="fa solid fa-arrow-rotate-right" id="icon-Restart" name="icon"></i><br/>Restart Wire-Pod</a></div> -->
+      </div>
+      <hr />
+
+      <div id="section-weather" style="display: none">
+        <h3 data-i18n="weather.heading">Weather API Setup</h3>
+        <hr class="small-hr">
+        <div>
+          <p data-i18n="weather.desc">Set the weather provider you'd like to use.</p>
+          <hr class="small-hr">
+          <div id="addWeatherProviderAPI"></div>
+          <form id="weatherAPIAddForm">
+            <label for="weatherProvider" data-i18n="weather.provider_label">Weather API Provider:</label>
+            <select name="weatherProvider" id="weatherProvider" form="weatherAPIAddForm" onchange="checkWeather()">
+              <option value="" selected data-i18n="common.none">None</option>
+              <option value="openweathermap.org">
+                OpenWeatherMap
+              </option>
+              <option value="weatherapi.com">WeatherAPI</option>
+            </select><br />
+            <span id="apiKeySpan" style="display: none">
+              <label for="apiKey" data-i18n="weather.api_key_label">API Key:</label><br />
+              <input class="tinput" type="text" name="apiKey" id="apiKey" /><br />
+            </span>
+          </form>
+          <hr class="small-hr">
+          <button onclick="sendWeatherAPIKey()" data-i18n="weather.apply_btn">
+            Apply Weather Settings
+          </button>
+          <div id="addWeatherProviderAPIStatus"></div>
+          <hr />
+        </div>
+      </div>
+
+      <div id="section-kg" style="display: none">
+        <h3 data-i18n="kg.heading">Knowledge Graph Setup</h3>
+        <hr class="small-hr">
+        <div>
+          <p data-i18n="kg.desc">Select the knowledge provider you would like to use, then enter the required information.</p>
+          <hr class="small-hr">
+          <div id="addKGProviderAPI"></div>
+          <form id="kgAPIAddForm">
+            <label for="kgProvider" data-i18n="kg.provider_label">Knowledge Graph API Provider:</label>
+            <select name="kgProvider" id="kgProvider" form="kgAPIAddForm" onchange="checkKG()">
+              <option value="" selected data-i18n="common.none">None</option>
+              <option value="openai">OpenAI</option>
+              <option value="houndify">Houndify</option>
+              <option value="together">Together</option>
+              <option value="custom" data-i18n="kg.provider_custom">Custom</option>
+            </select>
+            <span id="houndifyInput" style="display: none">
+              <small class="desc" data-i18n-html="kg.houndify_desc_html">To use Houndify, create an account at
+                <a href="https://www.houndify.com/signup">houndify.com</a>,
+                create a free domain, and enter the Client ID and Key
+                here.</small><br />
+              <label for="houndID" data-i18n="kg.hound_id">Houndify Client ID:</label>
+              <input type="text" name="houndID" id="houndID" /><br />
+              <label for="houndKey" data-i18n="kg.hound_key">Houndify Client Key:</label>
+              <input type="text" name="houndKey" id="houndKey" /><br />
+            </span>
+            <span id="togetherInput" style="display: none">
+              <small class="desc" data-i18n-html="kg.together_desc_html">To use Together, create an account at
+                <a href="https://www.together.xyz">together.com</a>, create
+                a free domain, and enter the Model Name and Together Key
+                here.</small><br />
+              <label for="togetherModel" data-i18n-html="kg.together_model_label_html">Together Model Name: <small class="desc">(leave blank for default
+                  meta-llama/Llama-3-70b-chat-hf)</small></label>
+              <input type="text" name="togetherModel" id="togetherModel" /><br />
+              <label for="togetherKey" data-i18n="kg.together_key">Together Key:</label>
+              <input type="text" name="togetherKey" id="togetherKey" /><br />
+              <label for="togetherAIPrompt" data-i18n-html="kg.prompt_label_html">GPT Prompt <small class="desc">(leave blank for
+                  default):</small></label><br />
+              <small><label class="desc" for="togetherAIPrompt" data-i18n="kg.prompt_default">(default: "You are a helpful, animated robot called
+                  Vector. Keep the response concise yet
+                  informative.")</label></small>
+              <input type="text" name="togetherAIPrompt" id="togetherAIPrompt" /><br />
+            </span>
+            <span id="openAIInput" style="display: none">
+              <label for="openaiKey" data-i18n="kg.openai_key">OpenAI Key:</label>
+              <input type="text" name="openaiKey" id="openaiKey" /><br />
+              <label for="openAIPrompt" data-i18n-html="kg.prompt_label_html">GPT Prompt <small class="desc">(leave blank for default):</small></label><br />
+              <small><label class="desc" for="openAIPrompt" data-i18n="kg.prompt_default">(default: "You are a helpful, animated robot called
+                  Vector. Keep the response concise yet
+                  informative.")</label></small>
+              <input type="text" name="openAIPrompt" id="openAIPrompt" /><br />
+              <label for="openaiVoice" data-i18n="kg.openai_voice">OpenAI TTS voice for non-English languages:</label><br />
+              <small class="desc" data-i18n-html="kg.openai_voice_desc_html">See <a target="_blank"
+                  href="https://platform.openai.com/docs/guides/text-to-speech/voice-options">OpenAI's TTS site</a> to
+                demo each voice.</small><br />
+              <select name="openaiVoice" id="openaiVoice">
+                <option value="fable" selected>Fable</option>
+                <option value="alloy">Alloy</option>
+                <option value="echo">Echo</option>
+                <option value="onyx">Onyx</option>
+                <option value="nova">Nova</option>
+                <option value="shimmer">Shimmer</option>
+              </select>
+            </span>
+
+            <span id="customAIInput" style="display: none">
+              <small class="desc" data-i18n="kg.custom_desc">All LLM hosts that have OpenAI API compatibility are supported. For advanced
+                users.</small><br />
+              <label for="customKey" data-i18n-html="kg.custom_key_html">API Key <small class="desc">(for ollama, this is just 'ollama')</small>:</label>
+              <input type="text" name="customKey" id="customKey" /><br />
+              <label for="customAIEndpoint" data-i18n-html="kg.custom_endpoint_html">API Endpoint <small class="desc">(i.e.
+                  http://localhost:11434/v1)</small>:</label>
+              <input type="text" name="customAIEndpoint" id="customAIEndpoint" /><br />
+              <label for="customModel" data-i18n-html="kg.custom_model_html">LLM Model Name <small class="desc">(i.e. 'llama3')</small>:</label>
+              <input type="text" name="customModel" id="customModel" /><br />
+              <label for="customAIPrompt" data-i18n-html="kg.custom_prompt_html">LLM Prompt <small class="desc">(leave blank for
+                  default)</small>:</label><br />
+              <small><label class="desc" for="customAIPrompt" data-i18n="kg.prompt_default">(default: "You are a helpful, animated robot called
+                  Vector. Keep the response concise yet
+                  informative.")</label></small>
+              <input type="text" name="customAIPrompt" id="customAIPrompt" /><br />
+            </span>
+
+            <div style="text-align: left;">
+              <span id="intentGraphInput" style="display: none;">
+                <input type="checkbox" id="intentyes" name="intentgselect" onclick="checkKG()" />
+                <label class="checkbox-label" for="intentyes" data-i18n="kg.intent_graph">
+                  Enable intent-graph. This
+                  forwards the request to the LLM if the regular intent
+                  processor didn't understand what you said.
+                </label>
+              </span>
+              <span id="llmCommandInput" style="display: none">
+                <input type="checkbox" id="commandYes" name="commandDoselect" />
+                <label class="checkbox-label" for="commandYes" data-i18n="kg.llm_commands">
+                  Allow the LLM to make the robot perform animations and other actions during the response.
+                </label>
+              </span>
+              <span id="saveChatInput" style="display: none">
+                <input type="checkbox" id="saveChatYes" name="saveChatselect" />
+                <label class="checkbox-label" for="saveChatYes" data-i18n="kg.save_chat">
+                  Enable conversations via "I have a question". This also allows previous chats to be used in the
+                  context of future responses. LLM actions (the box above this one) must be enabled for conversations to work.
+                </label></br>
+                <a href="#" onclick="deleteSavedChats()" data-i18n="kg.delete_chats">Delete Saved Chats</a>
+              </span>
+              <span id="openAIVoiceForEnglishInput" style="display: none">
+                <input type="checkbox" id="voiceEnglishYes" name="voiceEnglishselect" />
+                <label class="checkbox-label" for="voiceEnglishYes" data-i18n="kg.openai_voice_english">
+                  Use the OpenAI TTS voice for English as well.
+                </label>
+              </span>
+            </div>
+
+          </form>
+        </div>
+        <hr class="small-hr">
+        <button onclick="sendKGAPIKey()" data-i18n="kg.apply_btn">Apply Settings</button>
+        <div id="addKGProviderAPIStatus"></div>
+        <hr />
+      </div>
+
+      <div id="section-restart" style="display: none">
+        <h3 data-i18n="restart.heading">Restart Wire-Pod</h3>
+        <div>
+          <p data-i18n="restart.desc">
+            Restart Wire-Pod to apply the initial setup settings immediately
+          </p>
+          <div id="restart"></div>
+          <div>
+            <button onclick="sendRestart()" data-i18n="restart.btn">Restart Wire-Pod</button>
+          </div>
+          <div id="restartStatus"></div>
+          <hr />
+        </div>
+      </div>
+
+      <div id="section-language" style="display: none">
+        <h2 data-i18n="stt.heading">STT Language</h2>
+        <hr class="small-hr">
+        <p data-i18n="stt.desc">Set the speech-to-text language you'd like wire-pod to use.</p>
+        <hr class="small-hr">
+        <div id="languageStatus"></div>
+        <div id="languageSelectionDiv">
+          <div>
+            <select name="languageSelection" id="languageSelection">
+              <option value="en-US" data-i18n="lang_opt.en_us">English (US)</option>
+              <option value="it-IT" data-i18n="lang_opt.it_it">Italian (IT)</option>
+              <option value="es-ES" data-i18n="lang_opt.es_es">Spanish (ES)</option>
+              <option value="fr-FR" data-i18n="lang_opt.fr_fr">French (FR)</option>
+              <option value="de-DE" data-i18n="lang_opt.de_de">German (DE)</option>
+              <option value="pt-BR" data-i18n="lang_opt.pt_br">Portuguese (BR)</option>
+              <option value="pl-PL" data-i18n="lang_opt.pl_pl">Polish (PL)</option>
+              <option value="tr-TR" data-i18n="lang_opt.tr_tr">Turkish (TR)</option>
+              <option value="ko-KR" data-i18n="lang_opt.ko_kr">Korean (KR)</option>
+              <option value="zh-CN" data-i18n="lang_opt.zh_cn">Chinese (CN)</option>
+              <option value="ru-RU" data-i18n="lang_opt.ru_ru">Russian (RU)</option>
+              <option value="nt-NL" data-i18n="lang_opt.nt_nl">Dutch (NL)</option>
+              <option value="uk-UA" data-i18n="lang_opt.uk_ua">Ukrainian (UA)</option>
+              <option value="vi-VN" data-i18n="lang_opt.vi_vn">VietNamese (VN)</option>
+            </select>
+          </div>
+          <div>
+            <hr class="small-hr">
+            <button onclick="setSTTLanguage()" data-i18n="stt.set_btn">
+              Set Language
+            </button>
+          </div>
+        </div>
+        <hr />
+      </div>
+    </div>
+  </div>
+</body>
+<script src="./js/locales/en.js"></script>
+<script src="./js/locales/zh-CN.js"></script>
+<script src="./js/i18n.js"></script>
+<script src="./js/ui.js"></script>
+<script src="./js/main.js"></script>
+<script src="./sdkapp/js/main.js"></script>
+<script>
+  updateWeatherAPI();
+  updateKGAPI();
+</script>
+
+</html>

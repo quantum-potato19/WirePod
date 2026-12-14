@@ -26,3 +26,4 @@
 /debian/wire-pod
 .DS_Store
 .vscode
+/dist/

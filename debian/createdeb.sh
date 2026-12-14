@@ -33,7 +33,7 @@ fi
 PODVERSION=$1
 echo "Building version: $PODVERSION"
 
-if [[ $PODVERSION == "main" ]]; then
+if [[ $PODVERSION == "main" || $PODVERSION == "zh-cn" ]]; then
     PODVERSION="1.0.0"
 fi
 
@@ -298,7 +298,11 @@ function buildWirePod() {
     
     # get the webroot, intent data, certs
     if [[ ! -d wire-pod ]]; then
-        git clone https://github.com/kercre123/wire-pod --depth=1
+        if [[ -d ../wire-pod ]]; then
+            cp -r ../wire-pod .
+        else
+            git clone https://github.com/kercre123/wire-pod --depth=1
+        fi
     fi
     DC=debcreate/${ARCH}
     WPC=wire-pod/chipper
